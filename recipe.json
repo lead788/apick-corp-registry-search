@@ -1,0 +1,75 @@
+{
+  "id": "apick-corp-registry-search",
+  "bin": "corp-registry-search",
+  "title": "법인 등기 대상 검색",
+  "description": "법인등록번호로 법인 등기 대상을 검색해 상호·관할·상태를 확인합니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "법인등록번호",
+    "alias": [
+      "corp_reg_no"
+    ],
+    "normalize": "crno13"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/registry_corporate_search",
+      "params": {
+        "corp_reg_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "순번",
+      "path": [
+        "index"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "법인등록번호",
+      "path": [
+        "corp_reg_no"
+      ]
+    },
+    {
+      "name": "상호",
+      "path": [
+        "name"
+      ]
+    },
+    {
+      "name": "종류",
+      "path": [
+        "corp_type"
+      ]
+    },
+    {
+      "name": "관할",
+      "path": [
+        "registry_office"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "address"
+      ]
+    },
+    {
+      "name": "상태",
+      "path": [
+        "status"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "targets"
+    ]
+  }
+}

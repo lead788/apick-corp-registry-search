@@ -1,0 +1,50 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "법인등록번호",
+  "sampleCsv": "법인등록번호,메모\r\n110000-0000001,행1\r\n",
+  "sampleValues": [
+    "110000-0000001"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/registry_corporate_search": {
+      "corp_reg_no": "1100000000001",
+      "targets": [
+        {
+          "index": 1,
+          "corp_reg_no": "1100000000001",
+          "name": "예시 주식회사",
+          "registry_office": "서울중앙 관할",
+          "corp_type": "주식회사",
+          "status": "열람가능",
+          "address": "서울특별시 예시구 예시로 123"
+        }
+      ],
+      "cost": 40
+    }
+  },
+  "expect": {
+    "상호": "예시 주식회사",
+    "상태": "열람가능"
+  },
+  "expectedRows": [
+    {
+      "입력값": "110000-0000001",
+      "순번": 1,
+      "법인등록번호": "1100000000001",
+      "상호": "예시 주식회사",
+      "종류": "주식회사",
+      "관할": "서울중앙 관할",
+      "주소": "서울특별시 예시구 예시로 123",
+      "상태": "열람가능",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/registry_corporate_search"
+  ],
+  "expectedFirstParams": {
+    "corp_reg_no": "1100000000001"
+  }
+}
